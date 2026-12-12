@@ -689,3 +689,45 @@ img.divider{display:block;margin:0 auto 30px;width:min(300px,70%);height:auto}
 section {
   z-index: 2;
 }
+
+
+/* ===== CUSTOM ANIMATED TRANSPARENT GIF ICONS ===== */
+.emoji-ico {
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  vertical-align: -0.25em;
+  object-fit: contain;
+  margin: 0 3px;
+  pointer-events: none;
+}
+.emoji-ico.hero-float-ico {
+  width: 50px;
+  height: 50px;
+  margin: 0;
+}
+.emoji-ico.hero-float-ico.sm {
+  width: 34px;
+  height: 34px;
+}
+.emoji-ico.hero-float-ico.xs {
+  width: 24px;
+  height: 24px;
+}
+.card .ico .emoji-ico {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  vertical-align: middle;
+}
+.modal-icon .emoji-ico {
+  width: 50px;
+  height: 50px;
+}
+.flag-gif {
+  width: 22px;
+  height: 15px;
+  object-fit: contain;
+  vertical-align: -2px;
+  display: inline-block;
+}
