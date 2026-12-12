@@ -11,7 +11,7 @@
 
 <!-- FAVICON -->
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=5">
 
 <!-- Google AdSense Script -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9049742865771169"
@@ -77,6 +77,11 @@
   <div class="hero-inner">
     <span class="badge" style="background: var(--yellow); color: var(--ink);" data-i18n="hero_badge"><img src="assets/icons/paw.gif" alt="" width="18" height="18" class="emoji-ico"> Solusi Ilmu Hitam Digital <img src="assets/icons/cat_face.gif" alt="" width="18" height="18" class="emoji-ico"></span>
     <h1 data-i18n="hero_title">Solusi Perangkat Lunak &amp; Lisensi Digital.</h1>
+    <div class="hero-typewriter-box" aria-live="polite">
+      <span class="tw-prefix">&gt;_</span>
+      <span id="heroTypewriter" class="tw-text"></span>
+      <span class="tw-cursor">|</span>
+    </div>
     <p data-i18n="hero_desc">Pusat penyediaan aplikasi ilmu hitam digital, skrip integrasi pesan, dan lisensi. Cocok untuk kasih pembelajaran ke pelaku kejahatan.</p>
     
     <div class="hero-cta-pyramid">
@@ -94,6 +99,21 @@
       <span class="chip chip-yellow" data-i18n="chip1"><img src="assets/icons/bolt.gif" alt="" width="18" height="18" class="emoji-ico"> Proses Serba Cepat</span>
       <span class="chip chip-teal" data-i18n="chip2"><img src="assets/icons/lock.gif" alt="" width="18" height="18" class="emoji-ico"> Transaksi Aman &amp; Terpercaya</span>
       <span class="chip chip-blue" data-i18n="chip3"><img src="assets/icons/folder.gif" alt="" width="18" height="18" class="emoji-ico"> Panduan &amp; Full Support</span>
+    </div>
+
+    <div class="live-telemetry-bar">
+      <div class="telemetry-item">
+        <span class="pulse-dot"></span>
+        <span>SERVER: <strong>ONLINE (99.9%)</strong></span>
+      </div>
+      <div class="telemetry-sep">•</div>
+      <div class="telemetry-item">
+        <span>LISENSI AKTIF: <strong id="liveLicenseCount">1,482</strong>+</span>
+      </div>
+      <div class="telemetry-sep">•</div>
+      <div class="telemetry-item">
+        <span>RESPON ADMIN: <strong>&lt; 2 MENIT</strong></span>
+      </div>
     </div>
   </div>
 </div>
@@ -333,6 +353,39 @@
       <a id="modalWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-wa" style="flex:1; text-align:center;"><img src="assets/icons/chat_wa.gif" alt="" width="18" height="18" class="emoji-ico"> WhatsApp</a>
       <a id="modalTgBtn" href="#" target="_blank" rel="noopener" class="btn btn-tg" style="flex:1; text-align:center;"><img src="assets/icons/chat_tg.gif" alt="" width="18" height="18" class="emoji-ico"> Telegram</a>
     </div>
+    <button type="button" id="modalCopyBtn" class="btn btn-ghost copy-format-btn" style="width:100%; margin-top:10px; padding:9px 14px; font-size:0.85rem;">Salin Format Order Otomatis</button>
+  </div>
+</div>
+
+
+<!-- LIGHTBOX PREVIEW MODAL -->
+<div id="mediaLightbox" class="modal-overlay" style="display:none; z-index:120;">
+  <div class="lightbox-card">
+    <button class="modal-close" id="closeLightbox" style="color:#fff; top:8px; right:14px;">&times;</button>
+    <div id="lightboxTitle" class="lightbox-title">Preview Media</div>
+    <div id="lightboxBody" class="lightbox-body"></div>
+  </div>
+</div>
+
+<!-- FLOATING QUICK-CONTACT DOCK -->
+<div class="floating-dock" aria-label="Quick Contact">
+  <a href="https://wa.me/6285770059860" target="_blank" rel="noopener" class="dock-btn dock-wa" title="Chat WhatsApp Admin">
+    <img src="assets/icons/chat_wa.gif" alt="WA" width="18" height="18" class="emoji-ico">
+    <span>Chat Admin</span>
+  </a>
+  <a href="https://t.me/cacihama" target="_blank" rel="noopener" class="dock-btn dock-tg" title="Telegram Official">
+    <img src="assets/icons/chat_tg.gif" alt="TG" width="18" height="18" class="emoji-ico">
+  </a>
+  <button type="button" id="scrollTopBtn" class="dock-btn dock-top" title="Kembali ke Atas" aria-label="Scroll to top">▲</button>
+</div>
+
+<!-- LIVE ACTIVITY TOAST -->
+<div id="liveOrderToast" class="live-toast" aria-live="polite" style="display:none;">
+  <button type="button" id="closeLiveToast" class="toast-close" aria-label="Tutup">&times;</button>
+  <img src="assets/icons/bolt.gif" alt="" width="18" height="18" class="emoji-ico">
+  <div class="toast-body">
+    <div id="toastTitle" class="toast-title">Aktivasi Lisensi Baru</div>
+    <div id="toastDesc" class="toast-desc">0857-xxxx mengaktifkan NamXO VIP</div>
   </div>
 </div>
 
@@ -347,6 +400,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=5"></script>
 </body>
 </html>
