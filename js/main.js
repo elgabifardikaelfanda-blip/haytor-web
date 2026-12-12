@@ -6,18 +6,18 @@ function getIconPrefix() {
 }
 function renderCustomEmojis(str) {
   var map = {
-    '🐱': 'assets/cat.gif', '👻': 'assets/ghost.gif', '🦇': 'assets/bat.gif',
+    '🐱': 'assets/icons/cat_face.gif', '👻': 'assets/ghost.gif', '🦇': 'assets/bat.gif',
     '🐾': 'assets/icons/paw.gif', '🛒': 'assets/icons/cart.gif', '💵': 'assets/icons/money.gif',
-    '💬': 'assets/icons/chat_tg.gif', '🟢': 'assets/icons/chat_wa.gif', '⚡': 'assets/icons/bolt.gif', '⚡️': 'assets/icons/bolt.gif',
+    '💬': 'assets/icons/chat_tg.gif', '🟢': 'assets/icons/chat_wa.gif', '⚡': 'assets/icons/bolt.gif',
     '🔒': 'assets/icons/lock.gif', '📁': 'assets/icons/folder.gif', '🕷': 'assets/icons/spider.gif', '🎮': 'assets/icons/gamepad.gif',
     '📝': 'assets/icons/register.gif', '📱': 'assets/icons/phone.gif', '🌐': 'assets/icons/globe.gif', '🤖': 'assets/icons/robot.gif',
     '⭐': 'assets/icons/crown.gif', '📢': 'assets/icons/megaphone.gif', '👑': 'assets/icons/crown.gif', '🔍': 'assets/icons/search.gif',
     '🤝': 'assets/icons/handshake.gif', '📺': 'assets/icons/tv.gif', '📸': 'assets/icons/phone.gif', '🎬': 'assets/icons/tv.gif'
   };
   var pref = getIconPrefix();
-  return str.replace(/(⚡️|🐱|👻|🦇|🐾|🛒|💵|💬|🟢|⚡|🔒|📁|🕷|🎮|📝|📱|🌐|🤖|⭐|📢|👑|🔍|🤝|📺|📸|🎬)/g, function(m) {
+  return str.replace(/\ufe0f/g, '').replace(/(🐱|👻|🦇|🐾|🛒|💵|💬|🟢|⚡|🔒|📁|🕷|🎮|📝|📱|🌐|🤖|⭐|📢|👑|🔍|🤝|📺|📸|🎬)/g, function(m) {
     var f = map[m];
-    return f ? '<img src="' + pref + f + '" alt="" class="emoji-ico">' : m;
+    return f ? '<img src="' + pref + f + '" alt="" width="18" height="18" class="emoji-ico">' : m;
   });
 }
 

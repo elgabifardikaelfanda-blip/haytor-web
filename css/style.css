@@ -691,43 +691,63 @@ section {
 }
 
 
-/* ===== CUSTOM ANIMATED TRANSPARENT GIF ICONS ===== */
-.emoji-ico {
-  display: inline-block;
-  width: 1.3em;
-  height: 1.3em;
-  vertical-align: -0.25em;
-  object-fit: contain;
-  margin: 0 3px;
-  pointer-events: none;
+/* ===== CUSTOM ANIMATED TRANSPARENT GIF ICONS (LOCKED DIMENSIONS) ===== */
+img.emoji-ico {
+  display: inline-block !important;
+  width: 18px !important;
+  height: 18px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  vertical-align: -3px !important;
+  object-fit: contain !important;
+  margin: 0 3px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
 }
-.emoji-ico.hero-float-ico {
-  width: 50px;
-  height: 50px;
-  margin: 0;
+img.emoji-ico.hero-float-ico {
+  width: 44px !important;
+  height: 44px !important;
+  max-width: 44px !important;
+  max-height: 44px !important;
+  margin: 0 !important;
 }
-.emoji-ico.hero-float-ico.sm {
-  width: 34px;
-  height: 34px;
+img.emoji-ico.hero-float-ico.sm {
+  width: 30px !important;
+  height: 30px !important;
+  max-width: 30px !important;
+  max-height: 30px !important;
 }
-.emoji-ico.hero-float-ico.xs {
-  width: 24px;
-  height: 24px;
+img.emoji-ico.hero-float-ico.xs {
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
 }
-.card .ico .emoji-ico {
-  width: 40px;
-  height: 40px;
-  margin: 0;
-  vertical-align: middle;
+.card .ico img.emoji-ico {
+  width: 34px !important;
+  height: 34px !important;
+  max-width: 34px !important;
+  max-height: 34px !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
 }
-.modal-icon .emoji-ico {
-  width: 50px;
-  height: 50px;
+.modal-icon img.emoji-ico {
+  width: 42px !important;
+  height: 42px !important;
+  max-width: 42px !important;
+  max-height: 42px !important;
 }
-.flag-gif {
-  width: 22px;
-  height: 15px;
-  object-fit: contain;
-  vertical-align: -2px;
-  display: inline-block;
+img.flag-gif {
+  width: 18px !important;
+  height: 13px !important;
+  max-width: 18px !important;
+  max-height: 13px !important;
+  object-fit: contain !important;
+  vertical-align: -2px !important;
+  display: inline-block !important;
+  margin: 0 !important;
 }
