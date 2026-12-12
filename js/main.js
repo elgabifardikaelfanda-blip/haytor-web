@@ -690,3 +690,183 @@ document.addEventListener('DOMContentLoaded', function() {
     initLiveBg();
   }
 })();
+
+
+// ===== INTERACTIVE TYPEWRITER ENGINE =====
+(function(){
+  var el = document.getElementById('heroTypewriter');
+  if (!el) return;
+
+  var phrasesId = [
+    "APK NamXO Official — Bug Max + Full Controller",
+    "Proses Otomatis & Fast Respon Admin < 2 Menit",
+    "Tanpa Telegram (WA Only) & Multi-RAT Lengkap",
+    "Full Panduan Video + Support Sampai Bisa"
+  ];
+  var phrasesEn = [
+    "APK NamXO Official — Bug Max + Full Controller",
+    "Automated Process & Fast Admin Response < 2 Mins",
+    "No Telegram Needed (WA Only) & Multi-RAT Ready",
+    "Full Video Tutorials + Dedicated Support"
+  ];
+
+  var pIdx = 0;
+  var cIdx = 0;
+  var deleting = false;
+
+  function tick() {
+    var lang = document.documentElement.lang === 'en' ? 'en' : 'id';
+    var list = lang === 'en' ? phrasesEn : phrasesId;
+    var current = list[pIdx % list.length];
+
+    if (!deleting) {
+      cIdx++;
+      el.textContent = current.slice(0, cIdx);
+      if (cIdx >= current.length) {
+        deleting = true;
+        setTimeout(tick, 1900);
+        return;
+      }
+      setTimeout(tick, 42);
+    } else {
+      cIdx--;
+      el.textContent = current.slice(0, cIdx);
+      if (cIdx <= 0) {
+        deleting = false;
+        pIdx++;
+        setTimeout(tick, 320);
+        return;
+      }
+      setTimeout(tick, 22);
+    }
+  }
+  tick();
+})();
+
+// ===== COPY ORDER FORMAT IN MODAL =====
+document.addEventListener('DOMContentLoaded', function() {
+  var copyBtn = document.getElementById('modalCopyBtn');
+  var infoEl = document.getElementById('modalProductInfo');
+  if (!copyBtn) return;
+
+  copyBtn.addEventListener('click', function() {
+    var info = infoEl ? infoEl.textContent : 'Produk HAYTOR STORE';
+    var text = 'Halo Admin HAYTOR STORE, saya mau order: ' + info;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        var orig = copyBtn.textContent;
+        copyBtn.textContent = 'Format Order Tersalin!';
+        copyBtn.style.background = 'var(--yellow)';
+        setTimeout(function() {
+          copyBtn.textContent = orig;
+          copyBtn.style.background = '';
+        }, 1800);
+      });
+    }
+  });
+});
+
+// ===== NAMXO MEDIA LIGHTBOX PREVIEW =====
+document.addEventListener('DOMContentLoaded', function() {
+  var lightbox = document.getElementById('mediaLightbox');
+  var lbBody = document.getElementById('lightboxBody');
+  var lbTitle = document.getElementById('lightboxTitle');
+  var lbClose = document.getElementById('closeLightbox');
+  if (!lightbox || !lbBody) return;
+
+  document.querySelectorAll('.namxo-media-card').forEach(function(card) {
+    card.addEventListener('click', function() {
+      var labelEl = card.querySelector('.namxo-media-label');
+      var vid = card.querySelector('video');
+      var img = card.querySelector('img');
+      if (lbTitle) lbTitle.textContent = 'Preview: ' + (labelEl ? labelEl.textContent : 'NamXO');
+      lbBody.innerHTML = '';
+
+      if (vid) {
+        var v = document.createElement('video');
+        v.src = vid.getAttribute('src');
+        v.controls = true;
+        v.autoplay = true;
+        v.playsInline = true;
+        lbBody.appendChild(v);
+      } else if (img) {
+        var im = document.createElement('img');
+        im.src = img.getAttribute('src');
+        im.alt = img.alt || 'Preview';
+        lbBody.appendChild(im);
+      }
+      lightbox.style.display = 'flex';
+    });
+  });
+
+  function closeLb() {
+    lightbox.style.display = 'none';
+    lbBody.innerHTML = '';
+  }
+  if (lbClose) lbClose.addEventListener('click', closeLb);
+  lightbox.addEventListener('click', function(e) {
+    if (e.target === lightbox) closeLb();
+  });
+});
+
+// ===== FLOATING SCROLL-TO-TOP & LIVE ACTIVITY TOAST =====
+document.addEventListener('DOMContentLoaded', function() {
+  var topBtn = document.getElementById('scrollTopBtn');
+  if (topBtn) {
+    topBtn.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  var toast = document.getElementById('liveOrderToast');
+  var toastDesc = document.getElementById('toastDesc');
+  var closeToast = document.getElementById('closeLiveToast');
+  if (!toast || !toastDesc) return;
+
+  var dismissed = false;
+  if (closeToast) {
+    closeToast.addEventListener('click', function() {
+      dismissed = true;
+      toast.style.display = 'none';
+    });
+  }
+
+  var events = [
+    "0857-xxxx mengaktifkan APK NamXO (VIP Permanent)",
+    "0812-xxxx mengaktifkan HOLOW V14 (Permanen)",
+    "0896-xxxx mengaktifkan APK NamXO (Reseller)",
+    "0821-xxxx mengaktifkan X - FAR X RAT (VIP)",
+    "0878-xxxx mengaktifkan LENNOX SPY (Permanent)",
+    "0838-xxxx mengaktifkan MANTA'X X RAT (Full Update)"
+  ];
+  var idx = 0;
+
+  function showNextToast() {
+    if (dismissed) return;
+    toastDesc.textContent = events[idx % events.length];
+    idx++;
+    toast.style.display = 'flex';
+    setTimeout(function() {
+      if (!dismissed) toast.style.display = 'none';
+    }, 5200);
+  }
+
+  setTimeout(showNextToast, 4500);
+  setInterval(showNextToast, 15000);
+});
+
+// ===== SUBTLE 3D TILT ON PRODUCT CARDS (DESKTOP) =====
+document.addEventListener('DOMContentLoaded', function() {
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+  document.querySelectorAll('.price-card').forEach(function(card) {
+    card.addEventListener('mousemove', function(e) {
+      var rect = card.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width - 0.5;
+      var y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = 'perspective(900px) rotateY(' + (x * 4) + 'deg) rotateX(' + (-y * 4) + 'deg) translateY(-2px)';
+    });
+    card.addEventListener('mouseleave', function() {
+      card.style.transform = '';
+    });
+  });
+});
