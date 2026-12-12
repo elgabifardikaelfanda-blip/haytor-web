@@ -30,6 +30,14 @@
 </head>
 <body>
 
+<div class="live-bg-layer" aria-hidden="true">
+  <video id="liveBgVideo" class="live-bg-video" autoplay muted loop playsinline poster="">
+    <source src="assets/bg-live.mp4" type="video/mp4">
+  </video>
+  <canvas id="liveBgCanvas" class="live-bg-canvas"></canvas>
+  <div class="live-bg-overlay"></div>
+</div>
+
 <header>
   <div class="nav">
     <div class="logo" onclick="window.location.href='/'">HAYTOR<span>•</span>STORE</div>
@@ -91,7 +99,7 @@
 </div>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee-track">
-  <span>APK NamXO</span><span class="y">✦</span><span>HOLOW V14</span><span class="y">✦</span><span>VILIAN CRASH</span><span class="p">✦</span><span>MANTA'X X RAT</span><span class="t">✦</span><span>SYAM X RAT</span><span class="y">✦</span><span>X - FAR X RAT</span><span class="p">✦</span><span>X•MIYABI V7</span><span class="t">✦</span><span>OXVA BUG X RAT</span><span class="y">✦</span><span>RED BULL</span><span class="p">✦</span><span>NEXSUS</span><span class="t">✦</span><span>BUMBLE BIE</span><span class="y">✦</span><span>VIPER</span><span class="p">✦</span><span>DAPUR KITA KASIR UMKM</span><span class="t">✦</span>
+  <span>APK NamXO</span><span class="y">✦</span><span>HOLOW V14</span><span class="y">✦</span><span>VILIAN CRASH</span><span class="p">✦</span><span>MANTA'X X RAT</span><span class="t">✦</span><span>SYAM X RAT</span><span class="y">✦</span><span>X - FAR X RAT</span><span class="p">✦</span><span>LENNOX SPY</span><span class="t">✦</span><span>DAPUR KITA KASIR UMKM</span><span class="y">✦</span>
 </div></div>
 
 <!-- ===== BANNER NamXO HERO + SLIDER + MEDIA (HOMEPAGE) ===== -->
@@ -112,7 +120,6 @@
       <h2 class="namxo-title" data-i18n="namxo_title">APLIKASI</h2>
       <p class="namxo-sub" data-i18n="namxo_sub">Full Bug Max + Controller Lengkap • Sender Global • Update Otomatis</p>
 
-      <!-- MEDIA SHOWCASE — user taruh file di assets/hasil/ -->
       <div class="namxo-media-strip">
         <div class="namxo-media-track">
           <div class="namxo-media-card">
@@ -139,7 +146,6 @@
             <img src="assets/hasil/Tampilan Halaman.jpg" alt="Tampilan" class="namxo-media-img" onerror="this.parentElement.style.display='none'">
             <span class="namxo-media-label">Halaman</span>
           </div>
-          <!-- duplicate for seamless -->
           <div class="namxo-media-card">
             <video src="assets/hasil/Hasil Bug NamXO.mp4" muted loop playsinline preload="metadata" class="namxo-media-vid"></video>
             <span class="namxo-media-label">Bug Max</span>
@@ -200,6 +206,7 @@
         <span class="namxo-chip" data-i18n="namxo_chip_reseller">Reseller <b>Rp60.000</b></span>
       </div>
       <div class="namxo-cta">
+        <a href="https://api.haytor.tech/daftar" target="_blank" rel="noopener" class="btn" style="background:var(--pink);color:#fff;" data-i18n="namxo_register_btn">📝 Daftar Akun NamXO</a>
         <a href="Katalog/" class="btn" style="background:var(--yellow);color:var(--ink);" data-i18n="namxo_cta_catalog">🛒 Lihat Katalog</a>
         <button class="btn btn-wa order-trigger" data-product="APK NamXO" data-package="Tanya Produk" data-price="Info" data-i18n="namxo_cta_order">🟢 Order Sekarang</button>
       </div>
@@ -313,6 +320,21 @@
     </div>
   </div>
 </section>
+
+<!-- MODAL POPUP PILIHAN KONTAK -->
+<div id="orderModal" class="modal-overlay" style="display:none;">
+  <div class="modal-card">
+    <button class="modal-close" id="closeModal">&times;</button>
+    <div class="modal-icon">🛒</div>
+    <h3 data-i18n="modal_title">Pilih Jalur Pemesanan</h3>
+    <p id="modalProductInfo" style="font-weight:700; color:var(--pink); margin-bottom:15px;"></p>
+    <p style="font-size:0.9rem; margin-bottom:20px;" data-i18n="modal_sub">Silakan pilih platform untuk melanjutkan pemesanan dengan format pesan otomatis:</p>
+    <div class="modal-btn-row">
+      <a id="modalWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-wa" style="flex:1; text-align:center;">🟢 WhatsApp</a>
+      <a id="modalTgBtn" href="#" target="_blank" rel="noopener" class="btn btn-tg" style="flex:1; text-align:center;">💬 Telegram</a>
+    </div>
+  </div>
+</div>
 
 <footer>
   <div class="footer-wrap">

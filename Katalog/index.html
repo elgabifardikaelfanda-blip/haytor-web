@@ -19,6 +19,14 @@
 </head>
 <body>
 
+<div class="live-bg-layer" aria-hidden="true">
+  <video id="liveBgVideo" class="live-bg-video" autoplay muted loop playsinline poster="">
+    <source src="../assets/bg-live.mp4" type="video/mp4">
+  </video>
+  <canvas id="liveBgCanvas" class="live-bg-canvas"></canvas>
+  <div class="live-bg-overlay"></div>
+</div>
+
 <header>
   <div class="nav">
     <div class="logo" onclick="window.location.href='../index.html'">HAYTOR<span>•</span>STORE</div>
@@ -149,6 +157,7 @@
           <span class="namxo-chip" data-i18n="namxo_chip_reseller">Reseller <b>Rp60.000</b></span>
         </div>
         <div class="namxo-cta">
+          <a href="https://api.haytor.tech/daftar" target="_blank" rel="noopener" class="btn" style="background:var(--pink);color:#fff;" data-i18n="namxo_register_btn">📝 Daftar Akun NamXO</a>
           <a href="#namxo-card" class="btn" style="background:var(--yellow);color:var(--ink);" data-i18n="namxo_cta_pricelist">🛒 Lihat Price List</a>
           <button class="btn btn-wa order-trigger" data-product="APK NamXO" data-package="Tanya Produk" data-price="Info" data-i18n="namxo_cta_order">🟢 Order Sekarang</button>
         </div>
@@ -156,14 +165,18 @@
     </div>
     <!-- ===== END BANNER ===== -->
     
-    <div class="grid catalog-grid">
+    <div class="catalog-section-header" style="margin-top:38px;margin-bottom:6px;text-align:center;">
+      <span class="sec-head-badge" style="background:var(--yellow);color:var(--ink);margin-bottom:6px;" data-i18n="flagship_section_badge">👑 PRODUK UTAMA RESMI • HAYTOR STORE</span>
+    </div>
 
-      <!-- PRODUK: APK NamXO — RILIS TERBARU HAYTOR STORE -->
-      <div class="card price-card popular" style="background:#2ec4b6;" id="namxo-card">
-        <span class="pop-tag" style="background:var(--yellow); color:var(--ink)" data-i18n="tag_new">🐾 RILIS TERBARU</span>
-        <h3 data-i18n="namxo_title">APK NamXO</h3>
-        <div class="price-badge-tag" style="background:var(--pink); color:#fff;" data-i18n="namxo_prod_tag">⚡ New Release • Full Bug + Controller</div>
-        <p class="prod-desc" data-i18n="namxo_prod_desc">APK NamXO resmi dari Haytor Store. Bug Max + Controller lengkap, sender global, pairing WA, update otomatis, dan benefit reseller/partner.</p>
+    <div class="grid catalog-grid" style="margin-top:14px;">
+
+      <!-- PRODUK 1 (UTAMA): APK NamXO — PRODUK UTAMA HAYTOR STORE -->
+      <div class="card price-card popular flagship-card" style="background:#2ec4b6;grid-column:1 / -1;" id="namxo-card">
+        <span class="pop-tag" style="background:var(--yellow); color:var(--ink)" data-i18n="tag_flagship">👑 PRODUK UTAMA HAYTOR STORE</span>
+        <h3 data-i18n="namxo_card_title">1. APK NamXO (Official)</h3>
+        <div class="price-badge-tag" style="background:var(--pink); color:#fff;" data-i18n="namxo_prod_tag">⚡ Official Haytor Store • Full Bug + Controller</div>
+        <p class="prod-desc" data-i18n="namxo_prod_desc">Produk utama resmi buatan Haytor Store. Bug Max + Controller lengkap, sender global, pairing WA, update otomatis, dan benefit reseller/partner.</p>
         
         <div class="package-list">
           <button class="pkg-btn order-trigger" data-product="APK NamXO" data-package="Member Trial 1 Hari" data-price="Rp 2.000">
@@ -198,12 +211,24 @@
           </div>
         </details>
 
-        <button class="btn btn-wa full-btn order-trigger" data-product="APK NamXO" data-package="Tanya Produk" data-price="Info" data-i18n="namxo_order_btn">Order NamXO via Admin</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;">
+          <a href="https://api.haytor.tech/daftar" target="_blank" rel="noopener" class="btn" style="flex:1;min-width:160px;text-align:center;background:var(--yellow);color:var(--ink);" data-i18n="namxo_register_btn">📝 Daftar Akun NamXO</a>
+          <button class="btn btn-wa order-trigger" style="flex:1;min-width:160px;text-align:center;" data-product="APK NamXO" data-package="Tanya Produk" data-price="Info" data-i18n="namxo_order_btn">Order NamXO via Admin</button>
+        </div>
       </div>
 
-      <!-- PRODUK 1: HOLOW V14 -->
+    </div>
+
+    <div class="catalog-section-header" style="margin-top:46px;margin-bottom:6px;text-align:center;">
+      <span class="sec-head-badge" style="background:var(--ink);color:#fff;margin-bottom:6px;" data-i18n="partner_section_badge">🤝 PRODUK PARTNER &amp; APLIKASI PIHAK KETIGA</span>
+      <p style="font-size:0.88rem;font-weight:600;color:#f2eefc;opacity:0.9;max-width:600px;margin:6px auto 0;" data-i18n="partner_section_sub">Koleksi aplikasi eksternal &amp; lisensi partner pilihan yang tersedia di Haytor Store.</p>
+    </div>
+
+    <div class="grid catalog-grid" style="margin-top:16px;">
+
+      <!-- PRODUK 2: HOLOW V14 -->
       <div class="card price-card">
-        <h3>1. HOLOW V14</h3>
+        <h3>2. HOLOW V14</h3>
         <div class="price-badge-tag" data-i18n="tag_no_tg">⚡ Tanpa Telegram (Cukup WA)</div>
         <p class="prod-desc" data-i18n="p1_desc">Aplikasi bug sistem dan utility pendukung lengkap, cukup menggunakan WhatsApp saja.</p>
         
@@ -247,7 +272,7 @@
 
       <!-- PRODUK 2: VILIAN CRASH -->
       <div class="card price-card">
-        <h3>2. VILIAN CRASH</h3>
+        <h3>3. VILIAN CRASH</h3>
         <div class="price-badge-tag" data-i18n="tag_no_tg">⚡ Tanpa Telegram</div>
         <p class="prod-desc" data-i18n="p2_desc">Tools perkakas digital dan pengujian jaringan berkecepatan tinggi via WhatsApp.</p>
         
@@ -286,7 +311,7 @@
       <div class="card price-card popular">
         <img class="card-cat" src="../assets/cat.gif" alt="">
         <span class="pop-tag" data-i18n="tag_popular">⭐ POPULER</span>
-        <h3>3. MANTA'X X RAT</h3>
+        <h3>4. MANTA'X X RAT</h3>
         <div class="price-badge-tag" style="background:var(--yellow); color:var(--ink)" data-i18n="tag_req_tg">🤖 Wajib Telegram</div>
         <p class="prod-desc" data-i18n="p3_desc">Mesin otomasi pesan dan fitur RAT lengkap dengan integrasi bot Telegram.</p>
         
@@ -321,7 +346,7 @@
 
       <!-- PRODUK 4: SYAM X RAT -->
       <div class="card price-card">
-        <h3>4. SYAM X RAT</h3>
+        <h3>5. SYAM X RAT</h3>
         <div class="price-badge-tag" data-i18n="tag_no_tg">⚡ Tanpa Telegram</div>
         <p class="prod-desc" data-i18n="p4_desc">Aplikasi lengkap berisi sistem bug, sadap, serta multi-RAT dalam satu genggaman via WhatsApp.</p>
         
@@ -356,7 +381,7 @@
       <!-- PRODUK 5: X - FAR X RAT -->
       <div class="card price-card popular" style="background:#2ec4b6;">
         <span class="pop-tag" style="background:var(--yellow); color:var(--ink)" data-i18n="tag_new">🐾 RILIS TERBARU</span>
-        <h3>5. X - FAR X RAT</h3>
+        <h3>6. X - FAR X RAT</h3>
         <div class="price-badge-tag" data-i18n="tag_no_tg">⚡ Tanpa Telegram</div>
         <p class="prod-desc" data-i18n="p5_desc">Aplikasi pengendali jarak jauh (RAT) dan fitur gangguan sistem tingkat lanjut tanpa Telegram.</p>
         
@@ -397,268 +422,10 @@
         <button class="btn btn-wa full-btn order-trigger" data-product="X-FAR X RAT" data-package="Tanya Produk" data-price="Info" data-i18n="btn_order_admin_p5">Order X - Far X Rat via Admin</button>
       </div>
 
-      <!-- PRODUK 6: X•MIYABI V7 X RAT -->
+      <!-- PRODUK 6: LENNOX SPY -->
       <div class="card price-card popular" style="background:#2ec4b6;">
         <span class="pop-tag" style="background:var(--yellow); color:var(--ink)" data-i18n="tag_new">🐾 RILIS TERBARU</span>
-        <h3>6. X•MIYABI V7 X RAT</h3>
-        <div class="price-badge-tag" data-i18n="p6_tag">⚡ Menu Attack WhatsApp &amp; Rat</div>
-        <p class="prod-desc" data-i18n="p6_desc">Aplikasi bug attack komprehensif dengan opsi member, reseller, hingga founder.</p>
-        
-        <div class="package-list">
-          <button class="pkg-btn order-trigger" data-product="X-Miyabi V7" data-package="Member 30 Hari" data-price="Rp 10.000">
-            <span data-i18n="pkg_mem_30d">Member 30 Hari</span><strong class="price-highlight">Rp10.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="X-Miyabi V7" data-package="Member 100 Hari" data-price="Rp 15.000">
-            <span data-i18n="pkg_mem_100d">Member 100 Hari</span><strong class="price-highlight">Rp15.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="X-Miyabi V7" data-package="Member Permanen" data-price="Rp 20.000">
-            <span data-i18n="pkg_mem_perm">Member Permanen</span><strong class="price-highlight">Rp20.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="X-Miyabi V7" data-package="Reseller 365 Hari" data-price="Rp 25.000">
-            <span data-i18n="pkg_res_365d">Reseller 365 Hari</span><strong class="price-highlight">Rp25.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="X-Miyabi V7" data-package="Reseller Permanen" data-price="Rp 30.000">
-            <span data-i18n="pkg_res_perm">Reseller Permanen</span><strong class="price-highlight">Rp30.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="X-Miyabi V7" data-package="VIP Permanen" data-price="Rp 40.000">
-            <span data-i18n="pkg_vip_perm">VIP Permanen</span><strong class="price-highlight">Rp40.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="X-Miyabi V7" data-package="Owner Permanen" data-price="Rp 45.000">
-            <span data-i18n="pkg_owner_perm">Owner Permanen</span><strong class="price-highlight">Rp45.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="X-Miyabi V7" data-package="Helper Permanen" data-price="Rp 50.000">
-            <span data-i18n="pkg_helper_perm">Helper Permanen</span><strong class="price-highlight">Rp50.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="X-Miyabi V7" data-package="Admin Permanen" data-price="Rp 60.000">
-            <span data-i18n="pkg_admin_perm">Admin Permanen</span><strong class="price-highlight">Rp60.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="X-Miyabi V7" data-package="PT Permanen" data-price="Rp 70.000">
-            <span data-i18n="pkg_pt_perm">PT Permanen</span><strong class="price-highlight">Rp70.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="X-Miyabi V7" data-package="Founder Permanen" data-price="Rp 90.000">
-            <span data-i18n="pkg_founder_perm">Founder Permanen</span><strong class="price-highlight">Rp90.000</strong>
-          </button>
-        </div>
-
-        <details class="detail-box">
-          <summary data-i18n="sum_p6">🔍 Lihat Detail Fitur X•Miyabi V7</summary>
-          <div class="detail-content">
-            <p><strong data-i18n="lbl_wa_attack">MENU ATTACK WHATSAPP:</strong> <span data-i18n="p6_attack_desc">Bug One (Entry-Level), Bug Costum, Bug Group (Crash Group), dan Ban Group.</span></p>
-            <p><strong data-i18n="lbl_bug_module">MODUL BUGS:</strong> <span data-i18n="p6_mod_desc">FC Invisible, FC Click, Bulod Crash Delay, Crash C1 Pack, Delay Frazer, Delay Hard Try, Blank Click, Crash Notif, Delay X Forceclose, Crash UI Chat, Crash Spam, Kuras Kuota, Crash Android, Crash Home, Delay Invisible.</span></p>
-          </div>
-        </details>
-
-        <button class="btn btn-wa full-btn order-trigger" data-product="X-Miyabi V7" data-package="Tanya Produk" data-price="Info" data-i18n="btn_order_admin_p6">Order X•Miyabi V7 via Admin</button>
-      </div>
-
-      <!-- PRODUK 7: OXVA BUG X RAT -->
-      <div class="card price-card popular" style="background:#2ec4b6;">
-        <span class="pop-tag" style="background:var(--yellow); color:var(--ink)" data-i18n="tag_new">🐾 RILIS TERBARU</span>
-        <h3>7. OXVA BUG X RAT</h3>
-        <div class="price-badge-tag" data-i18n="p7_tag">⚡ Fitur Bug Apps &amp; Rat/Sadap</div>
-        <p class="prod-desc" data-i18n="p7_desc">Perpaduan fitur bug apps, RAT/sadap, sender global, dan Osint tools.</p>
-        
-        <div class="package-list">
-          <button class="pkg-btn order-trigger" data-product="OXVA BUG X RAT" data-package="Member" data-price="Rp 25.000">
-            <span data-i18n="pkg_member">Member</span><strong class="price-highlight">Rp25.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="OXVA BUG X RAT" data-package="Reseller" data-price="Rp 40.000">
-            <span data-i18n="pkg_reseller">Reseller</span><strong class="price-highlight">Rp40.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="OXVA BUG X RAT" data-package="Admin" data-price="Rp 55.000">
-            <span data-i18n="pkg_admin">Admin</span><strong class="price-highlight">Rp55.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="OXVA BUG X RAT" data-package="Moderator" data-price="Rp 60.000">
-            <span data-i18n="pkg_moderator">Moderator</span><strong class="price-highlight">Rp60.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="OXVA BUG X RAT" data-package="VIP" data-price="Rp 100.000">
-            <span data-i18n="pkg_vip">VIP</span><strong class="price-highlight">Rp100.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="OXVA BUG X RAT" data-package="Executive PT" data-price="Rp 150.000">
-            <span data-i18n="pkg_exec_pt">Executive PT</span><strong class="price-highlight">Rp150.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="OXVA BUG X RAT" data-package="Elite PT" data-price="Rp 170.000">
-            <span data-i18n="pkg_elite_pt">Elite PT</span><strong class="price-highlight">Rp170.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="OXVA BUG X RAT" data-package="Supreme PT" data-price="Rp 200.000">
-            <span data-i18n="pkg_sup_pt">Supreme PT</span><strong class="price-highlight">Rp200.000</strong>
-          </button>
-        </div>
-
-        <details class="detail-box">
-          <summary data-i18n="sum_p7">🔍 Lihat Detail Fitur Oxva Bug X Rat</summary>
-          <div class="detail-content">
-            <p><strong data-i18n="lbl_bug_apps">FITUR BUG APPS:</strong> <span data-i18n="p7_bug_desc">Forclose Invisible Work All, Forclose One Msg Hard, Forclose Video All Android, Forclose Image Work All WA, Crash Invisible No Click, Crash Visible Auto C1, Freeze Chat Brutal, Blank Android No Click, Forclose New V2, Delay Hard, Crash UI System.</span></p>
-          </div>
-        </details>
-
-        <button class="btn btn-wa full-btn order-trigger" data-product="OXVA BUG X RAT" data-package="Tanya Produk" data-price="Info" data-i18n="btn_order_admin_p7">Order Oxva Bug X Rat via Admin</button>
-      </div>
-
-      <!-- PRODUK 8: APK RED BULL -->
-      <div class="card price-card popular" style="background:#2ec4b6;">
-        <span class="pop-tag" style="background:var(--yellow); color:var(--ink)" data-i18n="tag_new">🐾 RILIS TERBARU</span>
-        <h3>8. APK RED BULL</h3>
-        <div class="price-badge-tag" data-i18n="p8_tag">⚡ Full Bug &amp; Media Downloader</div>
-        <p class="prod-desc" data-i18n="p8_desc">Fitur terlengkap mulai dari freeze, force close, RAT/sadap hingga hiburan.</p>
-
-        <div class="package-list">
-          <button class="pkg-btn order-trigger" data-product="APK RED BULL" data-package="1 Day" data-price="Rp 2.000">
-            <span data-i18n="pkg_1d_trial">1 Day Trial</span><strong class="price-highlight">Rp2.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="APK RED BULL" data-package="1 Month" data-price="Rp 15.000">
-            <span data-i18n="pkg_1m_trial">1 Month Trial</span><strong class="price-highlight">Rp15.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="APK RED BULL" data-package="Full Up" data-price="Rp 20.000">
-            <span data-i18n="pkg_fullup">Full Up</span><strong class="price-highlight">Rp20.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="APK RED BULL" data-package="Reseller" data-price="Rp 35.000">
-            <span data-i18n="pkg_reseller">Reseller</span><strong class="price-highlight">Rp35.000</strong>
-          </button>
-        </div>
-
-        <details class="detail-box">
-          <summary data-i18n="sum_p8">🔍 Lihat Detail Fitur Red Bull</summary>
-          <div class="detail-content">
-            <p><strong data-i18n="lbl_bug_menu">MENU BUG:</strong> <span data-i18n="p8_bug_desc">Freeze Home, Blank Screen, Delay Invisible, Freeze Invisible, Force Close iPhone, Force Close Android.</span></p>
-            <p><strong data-i18n="lbl_other_features">FITUR LAIN:</strong> <span data-i18n="p8_other_desc">Rat / Sadap, Sender Global, Stream Anime, Manage Server, Al-Qur'an, DDoS Tools, Nonton Dracin, Killer Wifi, Osint Tools, Downloader, Utilities, Baca Berita, Fitur Medsos.</span></p>
-          </div>
-        </details>
-
-        <button class="btn btn-wa full-btn order-trigger" data-product="APK RED BULL" data-package="Tanya Produk" data-price="Info" data-i18n="btn_order_admin_p8">Order Red Bull via Admin</button>
-      </div>
-
-      <!-- PRODUK 9: APK NEXSUS -->
-      <div class="card price-card popular" style="background:#2ec4b6;">
-        <span class="pop-tag" style="background:var(--yellow); color:var(--ink)" data-i18n="tag_new">🐾 RILIS TERBARU</span>
-        <h3>9. APK NEXSUS</h3>
-        <div class="price-badge-tag" data-i18n="p9_tag">⚡ Tools &amp; Prank Utility</div>
-        <p class="prod-desc" data-i18n="p9_desc">Aplikasi multifungsi untuk pengujian sistem, spamming, dan utilitas digital.</p>
-
-        <div class="package-list">
-          <button class="pkg-btn order-trigger" data-product="APK NEXSUS" data-package="1 Day" data-price="Rp 5.000">
-            <span data-i18n="pkg_1d_trial">1 Day Trial</span><strong class="price-highlight">Rp5.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="APK NEXSUS" data-package="Permanent" data-price="Rp 25.000">
-            <span data-i18n="pkg_permanent">Permanent</span><strong class="price-highlight">Rp25.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="APK NEXSUS" data-package="Reseller" data-price="Rp 35.000">
-            <span data-i18n="pkg_reseller">Reseller</span><strong class="price-highlight">Rp35.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="APK NEXSUS" data-package="Admin" data-price="Rp 50.000">
-            <span data-i18n="pkg_admin">Admin</span><strong class="price-highlight">Rp50.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="APK NEXSUS" data-package="Partner" data-price="Rp 65.000">
-            <span data-i18n="pkg_partner">Partner</span><strong class="price-highlight">Rp65.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="APK NEXSUS" data-package="Moderator" data-price="Rp 85.000">
-            <span data-i18n="pkg_moderator">Moderator</span><strong class="price-highlight">Rp85.000</strong>
-          </button>
-        </div>
-
-        <details class="detail-box">
-          <summary data-i18n="sum_p9">🔍 Lihat Detail Fitur Nexsus</summary>
-          <div class="detail-content">
-            <p><strong data-i18n="lbl_bug_menu">MENU BUG:</strong> <span data-i18n="p9_bug_desc">Crash Msg Andro, Delay Invisible, Prank Spam Bokep, Prank Spam Alert, Banned Group WA.</span></p>
-          </div>
-        </details>
-
-        <button class="btn btn-wa full-btn order-trigger" data-product="APK NEXSUS" data-package="Tanya Produk" data-price="Info" data-i18n="btn_order_admin_p9">Order Nexsus via Admin</button>
-      </div>
-
-      <!-- PRODUK 10: BUMBLE BIE -->
-      <div class="card price-card popular" style="background:#2ec4b6;">
-        <span class="pop-tag" style="background:var(--yellow); color:var(--ink)" data-i18n="tag_new">🐾 RILIS TERBARU</span>
-        <h3>10. BUMBLE BIE</h3>
-        <div class="price-badge-tag" data-i18n="p10_tag">⚡ Bug WhatsApp Gacor X Sadap</div>
-        <p class="prod-desc" data-i18n="p10_desc">Aplikasi bug cepat berdaya tembus tinggi dilengkapi fitur sadap.</p>
-
-        <div class="package-list">
-          <button class="pkg-btn order-trigger" data-product="BUMBLE BIE" data-package="Member 1 Bulan" data-price="Rp 10.000">
-            <span data-i18n="pkg_mem_1m">Member 1 Bulan</span><strong class="price-highlight">Rp10.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="BUMBLE BIE" data-package="Reseller 1 Bulan" data-price="Rp 20.000">
-            <span data-i18n="pkg_res_1m">Reseller 1 Bulan</span><strong class="price-highlight">Rp20.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="BUMBLE BIE" data-package="Member Permanent" data-price="Rp 20.000">
-            <span data-i18n="pkg_mem_perm">Member Permanent</span><strong class="price-highlight">Rp20.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="BUMBLE BIE" data-package="Reseller Permanent" data-price="Rp 30.000">
-            <span data-i18n="pkg_res_perm">Reseller Permanent</span><strong class="price-highlight">Rp30.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="BUMBLE BIE" data-package="Admin Permanent" data-price="Rp 45.000">
-            <span data-i18n="pkg_admin_perm">Admin Permanent</span><strong class="price-highlight">Rp45.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="BUMBLE BIE" data-package="VIP Permanent" data-price="Rp 50.000">
-            <span data-i18n="pkg_vip_perm">VIP Permanent</span><strong class="price-highlight">Rp50.000</strong>
-          </button>
-        </div>
-
-        <details class="detail-box">
-          <summary data-i18n="sum_p10">🔍 Lihat Detail Fitur Bumble Bie</summary>
-          <div class="detail-content">
-            <p><strong data-i18n="lbl_bug_menu">FEATURE MENU BUG:</strong> <span data-i18n="p10_bug_desc">Forclose Invisible Work All, Forclose One Msg Hard, Forclose Video All Android, Forclose Image Work All WA, Crash Invisible No Click, Crash Visible Auto C1, Freeze Chat Brutal, Blank Android No Click, Forclose New V2, Delay Hard, Crash UI System.</span></p>
-          </div>
-        </details>
-
-        <button class="btn btn-wa full-btn order-trigger" data-product="BUMBLE BIE" data-package="Tanya Produk" data-price="Info" data-i18n="btn_order_admin_p10">Order Bumble Bie via Admin</button>
-      </div>
-
-      <!-- PRODUK 11: VIPER BUGS -->
-      <div class="card price-card popular" style="background:#2ec4b6;">
-        <span class="pop-tag" style="background:var(--yellow); color:var(--ink)" data-i18n="tag_new">🐾 RILIS TERBARU</span>
-        <h3>11. VIPER BUGS</h3>
-        <div class="price-badge-tag" data-i18n="p11_tag">⚡ New Release Sale</div>
-        <p class="prod-desc" data-i18n="p11_desc">Aplikasi bug premium dengan tampilan baru, fitur RAT, dan integrasi AM Mod.</p>
-
-        <div class="package-list">
-          <button class="pkg-btn order-trigger" data-product="VIPER BUGS" data-package="Member 1 Bulan" data-price="Rp 10.000">
-            <span data-i18n="pkg_mem_1m">Member 1 Bulan</span><strong class="price-highlight">Rp10.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="VIPER BUGS" data-package="Member Full Up" data-price="Rp 15.000">
-            <span data-i18n="pkg_mem_fullup">Member Full Up</span><strong class="price-highlight">Rp15.000</strong>
-          </button>
-        </div>
-
-        <details class="detail-box">
-          <summary data-i18n="sum_p11">🔍 Lihat Detail Fitur Viper Bugs</summary>
-          <div class="detail-content">
-            <p><strong data-i18n="lbl_viper_features">FITUR V1PER BUGS:</strong> <span data-i18n="p11_bug_desc">Create AM Mod, Spam OTP, Chat Global, Tampilan Keren + Ga Pasaran, All Bug Work, RAT (Sadap), Anti Ampos.</span></p>
-          </div>
-        </details>
-
-        <button class="btn btn-wa full-btn order-trigger" data-product="VIPER BUGS" data-package="Tanya Produk" data-price="Info" data-i18n="btn_order_admin_p11">Order Viper Bugs via Admin</button>
-      </div>
-
-      <!-- PRODUK BARU 12: VIPER APPS -->
-      <div class="card price-card popular" style="background:#2ec4b6;">
-        <span class="pop-tag" style="background:var(--yellow); color:var(--ink)" data-i18n="tag_new">🐾 RILIS TERBARU</span>
-        <h3>12. VIPER APPS</h3>
-        <div class="price-badge-tag" data-i18n="viper_tag">⚡ Fast Bug &amp; License</div>
-        <p class="prod-desc" data-i18n="viper_desc">Aplikasi Viper pilihan durasi lengkap untuk berbagai kebutuhan sistem.</p>
-        
-        <div class="package-list">
-          <button class="pkg-btn order-trigger" data-product="VIPER APPS" data-package="1 Day" data-price="Rp 2.000">
-            <span data-i18n="pkg_1d">1 Hari</span><strong class="price-highlight">Rp2.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="VIPER APPS" data-package="1 Month/Bulan" data-price="Rp 15.000">
-            <span data-i18n="pkg_1m">1 Bulan</span><strong class="price-highlight">Rp15.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="VIPER APPS" data-package="Permanent" data-price="Rp 20.000">
-            <span data-i18n="pkg_perm">Permanent</span><strong class="price-highlight">Rp20.000</strong>
-          </button>
-          <button class="pkg-btn order-trigger" data-product="VIPER APPS" data-package="Vip" data-price="Rp 40.000">
-            <span data-i18n="pkg_vip">Vip</span><strong class="price-highlight">Rp40.000</strong>
-          </button>
-        </div>
-
-        <button class="btn btn-wa full-btn order-trigger" data-product="VIPER APPS" data-package="Tanya Produk" data-price="Info" data-i18n="btn_order_admin_viper">Order Viper Apps via Admin</button>
-      </div>
-
-      <!-- PRODUK BARU 13: LENNOX SPY -->
-      <div class="card price-card popular" style="background:#2ec4b6;">
-        <span class="pop-tag" style="background:var(--yellow); color:var(--ink)" data-i18n="tag_new">🐾 RILIS TERBARU</span>
-        <h3>13. LENNOX SPY</h3>
+        <h3>7. LENNOX SPY</h3>
         <div class="price-badge-tag" data-i18n="lennox_tag">⚡ Tanpa Menggunakan Tele Juga Bisa</div>
         <p class="prod-desc" data-i18n="lennox_desc">Aplikasi pengujian sistem canggih lengkap dengan fitur RAT dan DDoS panel.</p>
         

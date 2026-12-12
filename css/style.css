@@ -634,3 +634,58 @@ img.divider{display:block;margin:0 auto 30px;width:min(300px,70%);height:auto}
 .namxo-logo-wrap img[src*="logo-namxo"] {
   /* keep trying image; JS/onerror handles hide */
 }
+
+
+/* ===== LIVE VIDEO & CYBER MATRIX CANVAS BACKGROUND ===== */
+.live-bg-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 20%, #2a1042 0%, #140a24 50%, #090512 100%);
+}
+.live-bg-video,
+.live-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.live-bg-video {
+  opacity: 0.55;
+  filter: saturate(1.25) contrast(1.1);
+}
+.live-bg-canvas {
+  opacity: 0.9;
+}
+.live-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(123, 92, 255, 0.14), rgba(11, 7, 22, 0.72)),
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.14) 2px, rgba(0, 0, 0, 0.14) 4px);
+}
+
+/* Make main sections translucent so live background shines through cleanly */
+.hero {
+  background: rgba(42, 16, 66, 0.62) !important;
+  backdrop-filter: blur(2px);
+}
+.namxo-section {
+  background: rgba(23, 20, 31, 0.58) !important;
+}
+#paket, #dapur-kita {
+  background: rgba(123, 92, 255, 0.42) !important;
+  backdrop-filter: blur(2px);
+}
+#testimoni {
+  background: rgba(55, 6, 23, 0.68) !important;
+  backdrop-filter: blur(2px);
+}
+section {
+  z-index: 2;
+}

@@ -278,8 +278,14 @@ var I18N_EN = {
   namxo_slide2_desc: "Live Screen V2, Front & Back Camera, Block Touch, Hang, CPU Burn, Ghost Touch, Jumpscare, Custom Lock, Mic, Phone, Gmail, Contacts, Gallery, Location, Reboot, Messages",
   namxo_slide3_title: "🕷 Benefits & Roles",
   namxo_slide3_desc: "Global Sender (VIP 2/day • Reseller 5/day • Partner 10/day), WA Pairing, Account Reselling, Data Download (Partner), AI Chat, Auto APK Update, Bug Stats, Full Guide",
-  namxo_prod_tag: "⚡ New Release • Full Bug + Controller",
-  namxo_prod_desc: "Official NamXO APK from Haytor Store. Bug Max + full Controller, global sender, WA pairing, auto update, and reseller/partner benefits.",
+  flagship_section_badge: "👑 OFFICIAL FLAGSHIP PRODUCT • HAYTOR STORE",
+  tag_flagship: "👑 HAYTOR STORE FLAGSHIP",
+  namxo_card_title: "1. APK NamXO (Official)",
+  namxo_register_btn: "📝 Register NamXO Account",
+  partner_section_badge: "🤝 PARTNER & THIRD-PARTY APPLICATIONS",
+  partner_section_sub: "Curated external applications & partner licenses available through Haytor Store.",
+  namxo_prod_tag: "⚡ Official Haytor Store • Full Bug + Controller",
+  namxo_prod_desc: "Official flagship application created by Haytor Store. Bug Max + full Controller, global sender, WA pairing, auto update, and reseller/partner benefits.",
   namxo_detail_sum: "🔍 View NamXO Feature Details",
   namxo_order_btn: "Order NamXO via Admin",
   namxo_pkg_trial1: "Member Trial 1 Day",
@@ -503,4 +509,161 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   // retry after short delay for slow loads
   setTimeout(startMediaVids, 800);
+})();
+
+
+// ===== LIVE ANIMATED CYBER BACKGROUND ENGINE (AUTO-FALLBACK IF NO MP4) =====
+(function(){
+  function initLiveBg() {
+    var vid = document.getElementById('liveBgVideo');
+    var canvas = document.getElementById('liveBgCanvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+
+    // If custom MP4 loads successfully, let MP4 take center stage and keep subtle particles
+    var hasCustomVideo = false;
+    if (vid) {
+      vid.addEventListener('loadeddata', function() {
+        hasCustomVideo = true;
+      });
+      vid.addEventListener('error', function() {
+        vid.style.display = 'none';
+      }, true);
+      var srcEl = vid.querySelector('source');
+      if (srcEl) {
+        srcEl.addEventListener('error', function() {
+          vid.style.display = 'none';
+        });
+      }
+    }
+
+    var w, h, dpr;
+    var particles = [];
+    var pulses = [];
+    var colors = ['#ff5d8f', '#ffc53d', '#2ec4b6', '#7b5cff', '#3ddc84'];
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    var count = Math.min(55, Math.max(25, Math.floor(window.innerWidth / 24)));
+    for (var i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.75,
+        vy: -0.35 - Math.random() * 0.85,
+        r: 1.8 + Math.random() * 2.8,
+        c: colors[i % colors.length],
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    for (var j = 0; j < 6; j++) {
+      pulses.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        rad: 90 + Math.random() * 160,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6,
+        c: colors[j % colors.length]
+      });
+    }
+
+    var gridOffset = 0;
+    var t = 0;
+
+    function draw() {
+      t += 0.016;
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Moving perspective cyber-grid floor & ceiling glow
+      gridOffset = (gridOffset + 0.65) % 48;
+      ctx.strokeStyle = hasCustomVideo ? 'rgba(255, 255, 255, 0.04)' : 'rgba(123, 92, 255, 0.16)';
+      ctx.lineWidth = 1;
+      for (var gx = -48; gx < w + 48; gx += 48) {
+        ctx.beginPath();
+        ctx.moveTo(gx + gridOffset * 0.5, 0);
+        ctx.lineTo(gx + gridOffset * 0.5, h);
+        ctx.stroke();
+      }
+      for (var gy = -48; gy < h + 48; gy += 48) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy + gridOffset);
+        ctx.lineTo(w, gy + gridOffset);
+        ctx.stroke();
+      }
+
+      // 2. Drifting neon aura orbs
+      if (!hasCustomVideo) {
+        for (var k = 0; k < pulses.length; k++) {
+          var orb = pulses[k];
+          orb.x += orb.vx;
+          orb.y += orb.vy;
+          if (orb.x < -orb.rad) orb.x = w + orb.rad;
+          if (orb.x > w + orb.rad) orb.x = -orb.rad;
+          if (orb.y < -orb.rad) orb.y = h + orb.rad;
+          if (orb.y > h + orb.rad) orb.y = -orb.rad;
+
+          var grad = ctx.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, orb.rad);
+          grad.addColorStop(0, orb.c + '33');
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(orb.x, orb.y, orb.rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 3. Connected neon nodes + rising energy sparks
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.x += p.vx + Math.sin(t + p.phase) * 0.25;
+        p.y += p.vy;
+        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+
+        // Connect close particles
+        for (var j = i + 1; j < particles.length; j++) {
+          var p2 = particles[j];
+          var dx = p.x - p2.x;
+          var dy = p.y - p2.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 115) {
+            ctx.strokeStyle = 'rgba(46, 196, 182, ' + (0.22 * (1 - dist / 115)) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = p.c;
+        ctx.shadowColor = p.c;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLiveBg);
+  } else {
+    initLiveBg();
+  }
 })();
